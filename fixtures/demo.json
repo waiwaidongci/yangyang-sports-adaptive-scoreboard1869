@@ -1,0 +1,232 @@
+[
+  {
+    "action": "stage-scoreboard-program",
+    "data": {
+      "name": "first-publication",
+      "baseline": "aux-board",
+      "ttl": 60,
+      "budget": 200,
+      "min_sample": 1,
+      "scope_floor": 1,
+      "holdout_bp": 0,
+      "entries": [
+        {
+          "key": "aux-board",
+          "label": "aux-board operations unit",
+          "channels": [
+            "lap"
+          ],
+          "height": 90,
+          "caption_columns": 80,
+          "audio": true,
+          "manual": true,
+          "static_brightness": 1800
+        },
+        {
+          "key": "track-board",
+          "label": "track-board operations unit",
+          "channels": [
+            "lap"
+          ],
+          "height": 75,
+          "caption_columns": 90,
+          "audio": true,
+          "manual": false,
+          "static_brightness": 2100
+        },
+        {
+          "key": "dirty-source"
+        }
+      ]
+    },
+    "expect": {
+      "edition": 1,
+      "accepted": 2
+    }
+  },
+  {
+    "action": "activate-scoreboard-program",
+    "data": {
+      "edition": 1,
+      "epoch": 0,
+      "at": 80
+    },
+    "expect": {
+      "edition": 1,
+      "epoch": 1
+    }
+  },
+  {
+    "action": "bind-display-controller",
+    "data": {
+      "scope": "river-track",
+      "key": "aux-board",
+      "expected_generation": 0,
+      "at": 90
+    },
+    "expect": {
+      "generation": 1
+    }
+  },
+  {
+    "action": "ingest-scoreboard-frame",
+    "data": {
+      "scope": "river-track",
+      "key": "aux-board",
+      "generation": 1,
+      "sequence": 1,
+      "schema": 1,
+      "at": 100,
+      "payload": {
+        "connected": true,
+        "nits": 2000
+      }
+    },
+    "expect": {
+      "recorded": "usable"
+    }
+  },
+  {
+    "action": "bind-display-controller",
+    "data": {
+      "scope": "river-track",
+      "key": "track-board",
+      "expected_generation": 0,
+      "at": 90
+    },
+    "expect": {
+      "generation": 1
+    }
+  },
+  {
+    "action": "ingest-scoreboard-frame",
+    "data": {
+      "scope": "river-track",
+      "key": "track-board",
+      "generation": 1,
+      "sequence": 1,
+      "schema": 2,
+      "at": 100,
+      "payload": {
+        "playable": true,
+        "measured_nits": 2300,
+        "audio_sync_ms": 60,
+        "frame_age_ms": 100,
+        "cues": [
+          "last-lap"
+        ]
+      }
+    },
+    "expect": {
+      "recorded": "usable"
+    }
+  },
+  {
+    "action": "choose-announcement-output",
+    "data": {
+      "scope": "river-track",
+      "at": 110,
+      "receipt": "first-result",
+      "discipline": "wheelchair-racing",
+      "channel": "lap",
+      "reading_distance": 28,
+      "entries": 5,
+      "requires_audio": true,
+      "min_nits": 1500,
+      "max_lag_ms": 250,
+      "cue": "last-lap"
+    },
+    "expect": {
+      "selected": "track-board",
+      "epoch": 1
+    }
+  },
+  {
+    "action": "record-announcement-result",
+    "data": {
+      "receipt": "first-result",
+      "event": "result-first",
+      "at": 112,
+      "received": 114,
+      "label": "announcement_read"
+    },
+    "expect": {
+      "recorded": true,
+      "item": "track-board"
+    }
+  },
+  {
+    "action": "read-feedback-summary",
+    "data": {
+      "scope": "river-track",
+      "epoch": 1,
+      "at": 115
+    }
+  },
+  {
+    "action": "ingest-scoreboard-frame",
+    "data": {
+      "scope": "river-track",
+      "key": "track-board",
+      "generation": 1,
+      "sequence": 2,
+      "schema": 15,
+      "at": 120,
+      "payload": {
+        "playable": true,
+        "measured_nits": 2300,
+        "audio_sync_ms": 60,
+        "frame_age_ms": 100,
+        "cues": [
+          "last-lap"
+        ]
+      }
+    },
+    "expect": {
+      "recorded": "quarantined"
+    }
+  },
+  {
+    "action": "choose-announcement-output",
+    "data": {
+      "scope": "river-track",
+      "at": 121,
+      "receipt": "degraded-result",
+      "discipline": "wheelchair-racing",
+      "channel": "lap",
+      "reading_distance": 28,
+      "entries": 5,
+      "requires_audio": true,
+      "min_nits": 1500,
+      "max_lag_ms": 250,
+      "cue": "last-lap"
+    },
+    "expect": {
+      "selected": "aux-board"
+    }
+  },
+  {
+    "action": "bind-display-controller",
+    "data": {
+      "scope": "river-track",
+      "key": "track-board",
+      "expected_generation": 0,
+      "at": 122
+    },
+    "error": 409
+  },
+  {
+    "action": "read-decision-receipt",
+    "data": {
+      "receipt": "first-result"
+    }
+  },
+  {
+    "action": "sample-outcomes",
+    "data": {
+      "scope": "river-track",
+      "epoch": 1,
+      "at": 124
+    }
+  }
+]

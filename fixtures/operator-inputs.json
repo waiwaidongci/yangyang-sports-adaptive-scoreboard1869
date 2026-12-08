@@ -1,0 +1,84 @@
+{
+  "edition": {
+    "name": "first-publication",
+    "baseline": "aux-board",
+    "ttl": 60,
+    "budget": 200,
+    "min_sample": 1,
+    "scope_floor": 1,
+    "holdout_bp": 0,
+    "entries": [
+      {
+        "key": "aux-board",
+        "label": "aux-board operations unit",
+        "channels": [
+          "lap"
+        ],
+        "height": 90,
+        "caption_columns": 80,
+        "audio": true,
+        "manual": true,
+        "static_brightness": 1800
+      },
+      {
+        "key": "track-board",
+        "label": "track-board operations unit",
+        "channels": [
+          "lap"
+        ],
+        "height": 75,
+        "caption_columns": 90,
+        "audio": true,
+        "manual": false,
+        "static_brightness": 2100
+      },
+      {
+        "key": "dirty-source"
+      }
+    ]
+  },
+  "observations": [
+    {
+      "scope": "river-track",
+      "key": "aux-board",
+      "generation": 1,
+      "sequence": 1,
+      "schema": 1,
+      "at": 100,
+      "payload": {
+        "connected": true,
+        "nits": 2000
+      }
+    },
+    {
+      "scope": "river-track",
+      "key": "track-board",
+      "generation": 1,
+      "sequence": 1,
+      "schema": 2,
+      "at": 100,
+      "payload": {
+        "playable": true,
+        "measured_nits": 2300,
+        "audio_sync_ms": 60,
+        "frame_age_ms": 100,
+        "cues": [
+          "last-lap"
+        ]
+      }
+    }
+  ],
+  "request": {
+    "scope": "river-track",
+    "at": 110,
+    "receipt": "first-result",
+    "discipline": "wheelchair-racing",
+    "channel": "lap",
+    "reading_distance": 28,
+    "entries": 5,
+    "requires_audio": true,
+    "min_nits": 1500,
+    "max_lag_ms": 250,
+    "cue": "last-lap"
+  }
+}
