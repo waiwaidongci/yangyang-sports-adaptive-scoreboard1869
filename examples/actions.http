@@ -151,3 +151,44 @@ Content-Type: application/json
   "max_lag_ms": 250,
   "cue": "last-lap"
 }
+
+###
+
+# 8. Seal a fixed-window segment-stratified feedback audit.
+#    Rerunning with the same body returns the original batch (created=false).
+POST {{base}}/v1/actions/create-feedback-audit
+Content-Type: application/json
+
+{
+  "batch": "awards-window-20261208",
+  "scope": "river-track",
+  "epoch": 1,
+  "from": 100,
+  "until": 130,
+  "sealed_at": 120,
+  "limit": 100,
+  "min_per_segment": 2,
+  "mode": "balanced"
+}
+
+###
+
+# 9. Read the frozen batch: per-segment read rates, allocation ledger, tradeoff.
+POST {{base}}/v1/actions/read-feedback-audit
+Content-Type: application/json
+
+{
+  "batch": "awards-window-20261208",
+  "limit": 1000
+}
+
+###
+
+# 10. List sealed batches (optional scope/epoch filters).
+POST {{base}}/v1/actions/list-feedback-audits
+Content-Type: application/json
+
+{
+  "scope": "river-track",
+  "limit": 20
+}

@@ -45,11 +45,12 @@ service/             业务服务包
     dispatch.py        Issue reproducible online decisions, manage leases, and gate shadow promotion.
     editions.py        Prepare an immutable candidate edition and compare-and-swap its active head.
     events.py          Attribute feedback and report bounded samples by publication epoch.
+    audit.py           Seal fixed-window segment-stratified feedback batches with frozen read rates and quota tradeoffs.
     live_sources.py    Keep an ordered live feed with quarantined payloads and source binding epochs.
     strategy.py        Decision inputs, operator previews, and the service-specific policy.
     workflow.py        Wire the operator's actions to publication, input, and exposure transactions.
 tests/               领域规则、持久化、HTTP 与 CLI 的回归测试
-fixtures/            演示步骤及可复用业务示例输入
+fixtures/            演示步骤及可复用业务示例输入（audit-demo.json 为固定窗口抽查脚本）
 docs/                API、运维与业务操作步骤
 examples/            可执行的 HTTP 请求样例
 Dockerfile           Python 3.11.2 slim 镜像构建

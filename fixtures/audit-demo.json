@@ -1,0 +1,216 @@
+[
+  {
+    "action": "stage-scoreboard-program",
+    "data": {
+      "name": "audit-window-edition",
+      "baseline": "aux-board",
+      "ttl": 60,
+      "budget": 200,
+      "min_sample": 1,
+      "scope_floor": 1,
+      "holdout_bp": 0,
+      "entries": [
+        {
+          "key": "aux-board",
+          "label": "aux-board operations unit",
+          "channels": ["lap"],
+          "height": 90,
+          "caption_columns": 80,
+          "audio": true,
+          "manual": true,
+          "static_brightness": 1800
+        },
+        {
+          "key": "track-board",
+          "label": "track-board operations unit",
+          "channels": ["lap"],
+          "height": 75,
+          "caption_columns": 90,
+          "audio": true,
+          "manual": false,
+          "static_brightness": 2100
+        }
+      ]
+    },
+    "expect": {"edition": 1, "accepted": 2}
+  },
+  {
+    "action": "activate-scoreboard-program",
+    "data": {"edition": 1, "epoch": 0, "at": 80},
+    "expect": {"edition": 1, "epoch": 1}
+  },
+  {
+    "action": "bind-display-controller",
+    "data": {"scope": "river-track", "key": "aux-board", "expected_generation": 0, "at": 90},
+    "expect": {"generation": 1}
+  },
+  {
+    "action": "ingest-scoreboard-frame",
+    "data": {
+      "scope": "river-track", "key": "aux-board", "generation": 1, "sequence": 1,
+      "schema": 1, "at": 100,
+      "payload": {"connected": true, "nits": 2000}
+    },
+    "expect": {"recorded": "usable"}
+  },
+  {
+    "action": "bind-display-controller",
+    "data": {"scope": "river-track", "key": "track-board", "expected_generation": 0, "at": 90},
+    "expect": {"generation": 1}
+  },
+  {
+    "action": "ingest-scoreboard-frame",
+    "data": {
+      "scope": "river-track", "key": "track-board", "generation": 1, "sequence": 1,
+      "schema": 2, "at": 100,
+      "payload": {
+        "playable": true, "measured_nits": 2300, "audio_sync_ms": 60,
+        "frame_age_ms": 100, "cues": ["last-lap"]
+      }
+    },
+    "expect": {"recorded": "usable"}
+  },
+  {
+    "action": "choose-announcement-output",
+    "data": {
+      "scope": "river-track", "at": 111, "receipt": "audit-awards-1",
+      "discipline": "awards", "channel": "lap", "reading_distance": 28,
+      "entries": 5, "requires_audio": true, "min_nits": 1500,
+      "max_lag_ms": 250, "cue": "last-lap"
+    },
+    "expect": {"selected": "track-board", "epoch": 1}
+  },
+  {
+    "action": "choose-announcement-output",
+    "data": {
+      "scope": "river-track", "at": 112, "receipt": "audit-awards-2",
+      "discipline": "awards", "channel": "lap", "reading_distance": 28,
+      "entries": 5, "requires_audio": true, "min_nits": 1500,
+      "max_lag_ms": 250, "cue": "last-lap"
+    },
+    "expect": {"selected": "track-board"}
+  },
+  {
+    "action": "choose-announcement-output",
+    "data": {
+      "scope": "river-track", "at": 113, "receipt": "audit-awards-3",
+      "discipline": "awards", "channel": "lap", "reading_distance": 28,
+      "entries": 5, "requires_audio": true, "min_nits": 1500,
+      "max_lag_ms": 250, "cue": "last-lap"
+    },
+    "expect": {"selected": "track-board"}
+  },
+  {
+    "action": "choose-announcement-output",
+    "data": {
+      "scope": "river-track", "at": 114, "receipt": "audit-lap-1",
+      "discipline": "lap-race", "channel": "lap", "reading_distance": 28,
+      "entries": 5, "requires_audio": true, "min_nits": 1500,
+      "max_lag_ms": 250, "cue": "last-lap"
+    },
+    "expect": {"selected": "track-board"}
+  },
+  {
+    "action": "choose-announcement-output",
+    "data": {
+      "scope": "river-track", "at": 115, "receipt": "audit-victory-1",
+      "discipline": "victory-ceremony", "channel": "lap", "reading_distance": 28,
+      "entries": 5, "requires_audio": true, "min_nits": 1500,
+      "max_lag_ms": 250, "cue": "last-lap"
+    },
+    "expect": {"selected": "track-board"}
+  },
+  {
+    "action": "record-announcement-result",
+    "data": {"receipt": "audit-awards-1", "event": "audit-ev-awards-1", "at": 113,
+             "received": 115, "label": "announcement_read"},
+    "expect": {"recorded": true}
+  },
+  {
+    "action": "record-announcement-result",
+    "data": {"receipt": "audit-awards-2", "event": "audit-ev-awards-2", "at": 114,
+             "received": 116, "label": "announcement_read"},
+    "expect": {"recorded": true}
+  },
+  {
+    "action": "record-announcement-result",
+    "data": {"receipt": "audit-awards-3", "event": "audit-ev-awards-3", "at": 115,
+             "received": 117, "label": "announcement_delayed"},
+    "expect": {"recorded": true}
+  },
+  {
+    "action": "record-announcement-result",
+    "data": {"receipt": "audit-lap-1", "event": "audit-ev-lap-1", "at": 116,
+             "received": 118, "label": "announcement_read"},
+    "expect": {"recorded": true}
+  },
+  {
+    "action": "record-announcement-result",
+    "data": {"receipt": "audit-victory-1", "event": "audit-ev-victory-1", "at": 117,
+             "received": 119, "label": "announcement_delayed"},
+    "expect": {"recorded": true}
+  },
+  {
+    "action": "create-feedback-audit",
+    "data": {
+      "batch": "audit-demo-batch",
+      "scope": "river-track",
+      "epoch": 1,
+      "from": 100,
+      "until": 130,
+      "sealed_at": 120,
+      "limit": 100
+    },
+    "expect": {
+      "batch": "audit-demo-batch",
+      "created": true,
+      "status": "sealed",
+      "population": 5,
+      "sampled": 5,
+      "allocation_policy": "census"
+    }
+  },
+  {
+    "action": "read-feedback-audit",
+    "data": {"batch": "audit-demo-batch", "limit": 100},
+    "expect": {"batch": "audit-demo-batch", "sampled": 5, "next": null}
+  },
+  {
+    "action": "choose-announcement-output",
+    "data": {
+      "scope": "river-track", "at": 121, "receipt": "audit-awards-late",
+      "discipline": "awards", "channel": "lap", "reading_distance": 28,
+      "entries": 5, "requires_audio": true, "min_nits": 1500,
+      "max_lag_ms": 250, "cue": "last-lap"
+    },
+    "expect": {"selected": "track-board"}
+  },
+  {
+    "action": "record-announcement-result",
+    "data": {"receipt": "audit-awards-late", "event": "audit-ev-awards-late", "at": 123,
+             "received": 150, "label": "announcement_delayed"},
+    "expect": {"recorded": true}
+  },
+  {
+    "action": "read-feedback-audit",
+    "data": {"batch": "audit-demo-batch", "limit": 100},
+    "expect": {"batch": "audit-demo-batch", "sampled": 5, "next": null}
+  },
+  {
+    "action": "create-feedback-audit",
+    "data": {
+      "batch": "audit-demo-batch",
+      "scope": "river-track",
+      "epoch": 1,
+      "from": 100,
+      "until": 130,
+      "sealed_at": 120,
+      "limit": 100
+    },
+    "expect": {"batch": "audit-demo-batch", "created": false, "sampled": 5}
+  },
+  {
+    "action": "list-feedback-audits",
+    "data": {"scope": "river-track"}
+  }
+]

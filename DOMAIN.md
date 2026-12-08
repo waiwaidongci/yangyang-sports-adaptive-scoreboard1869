@@ -8,6 +8,8 @@
 
 `stage-scoreboard-program` 接收源清单并隔离坏行。`activate-scoreboard-program` 发布候选；`bind-display-controller` 注册来源；`ingest-scoreboard-frame` 保存按时间排序的上游快照。`choose-announcement-output` 会按活跃版本和当前来源生成排序及线上回执。`record-announcement-result` 将结果写回到原曝光。导出样本保留待报告、超过窗口未报告和已标注的区别。受信采集端提交同一时间基准的秒值。`decision-preview` 可供运营核对候选输入，再决定是否进入实际流量。
 
+`create-feedback-audit` 对固定时间窗做按赛段分层的反馈抽查：封存时冻结名额分配与截止前已收到的标签快照，同一窗口重跑只回读原批次；封存后到达的晚到反馈不改变已封存比例。名额不足时按确定性规则在整体赛段占比与少数赛段可见之间取舍，并在 `tradeoff` 中交代未覆盖赛段、未抽记录与席位偏移的代价。`read-feedback-audit` 回读冻结批次并按赛段给出可读比例，`list-feedback-audits` 列出批次。
+
 ## 边界与退化
 
 - 旧固件无法证明声画同步，只允许人工台兜底。
